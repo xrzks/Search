@@ -19,7 +19,6 @@ struct SideBar: View {
     @ObservedObject var browser: Browser
     @ObservedObject var prefs: Preferences
     @ObservedObject private var agents = AgentControl.shared
-    @ObservedObject private var updater = Updater.shared
     @ObservedObject private var spotify = SpotifyPlayer.shared
     @Environment(\.colorScheme) private var colourScheme
     /// On the window's ground, beside the page's card (see CardEdge): the
@@ -502,8 +501,7 @@ struct SideBar: View {
             }
             .padding(.bottom, CGFloat(browser.players.count) * (rowHeight + SideBar.playerGap)
                      + (spotifyHere ? SpotifyRow.height(prefs: prefs) + SideBar.playerGap : 0)
-                     + (!icons ? agentCards : 0)
-                     + (updateHere ? rowHeight + SideBar.playerGap : 0))
+                     + (!icons ? agentCards : 0))
 
             VStack(spacing: 0) {
                 Spacer()
@@ -528,24 +526,6 @@ struct SideBar: View {
                         .padding(.horizontal, 10)
                         .padding(.bottom, SideBar.playerGap)
                         .transition(.opacity)
-                }
-                // A newer Search waiting: "Update ready" and Restart, just
-                // above the doors (UpdateNotice).
-                // With icons only, a tile of its own, as wide as the tabs'.
-                if updateHere {
-                    Group {
-                        if icons {
-                            HStack(spacing: 0) {
-                                UpdateNoticeTile(prefs: prefs)
-                                if titled { Spacer(minLength: 0) }
-                            }
-                        } else {
-                            UpdateNoticeRow(prefs: prefs)
-                        }
-                    }
-                    .padding(.horizontal, 10)
-                    .padding(.bottom, SideBar.playerGap)
-                    .transition(.opacity)
                 }
                 // Up from under the column's edge as the top goes, with the
                 // rows' end: moved, not resized, as the edge held resizes it
@@ -2843,9 +2823,6 @@ struct SideBar: View {
     private var agentCards: CGFloat {
         agents.shown(in: browser).reduce(0) { $0 + AgentStatus.cardHeight(row: rowHeight, auto: $1.auto) + SideBar.playerGap }
     }
-    /// "Update ready" is showing at the foot (UpdateNotice): its row, or in
-    /// the column of icons, with no room for its words, its tile.
-    private var updateHere: Bool { UpdateNotice.shown(updater, prefs) != nil }
     /// The Spotify app's row is showing at the foot (Spotify.swift).
     private var spotifyHere: Bool { spotify.shows(in: prefs) }
     /// An agent's card is showing in this window (AgentControl).

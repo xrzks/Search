@@ -444,7 +444,7 @@ struct WelcomePanel: View {
         var tips = [
             Tip(keys: "⌘T", what: "A new tab. Type a place, or words to search."),
             Tip(keys: "⌘K", what: "Every open tab, by name."),
-            Tip(keys: "⌘,", what: "Settings, including passwords and updates. ⌘F there finds any setting."),
+            Tip(keys: "⌘,", what: "Settings, including passwords. ⌘F there finds any setting."),
             Tip(keys: "⌃1", what: "Spaces: separate tabs and sign-ins. Turn them on in Settings › Spaces & Pins, or Set Up Like Arc there."),
             Tip(keys: "⌥⌘N", what: "Split a page in two, ⌥-click a tab to put it beside the page, or drag a tab onto a page; ⌃⌘← and ⌃⌘→ go from one page to the other, and ⌥⌘N again puts them apart."),
             Tip(keys: "⌘O", what: "Links from other apps open in a small window; ⌘O keeps one as a tab. Settings › Browsing."),
