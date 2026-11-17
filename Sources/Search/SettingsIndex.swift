@@ -102,11 +102,13 @@ enum SettingsIndex {
         .init(id: "permissions", page: .privacy, title: "Site permissions", icon: "checkmark.shield"),
         .init(id: "clear", page: .privacy, title: "Clear", icon: "trash"),
 
+        .init(id: "extensions", page: .extensions, title: "Sign-ins", icon: "person.crop.circle.badge.checkmark"),
+
         .init(id: "shortcuts", page: .keyboard, title: "Shortcuts", icon: "command"),
         .init(id: "mouse", page: .keyboard, title: "Mouse and trackpad", icon: "computermouse"),
         .init(id: "anywhere", page: .keyboard, title: "From any app", icon: "macwindow.on.rectangle"),
 
-        .init(id: "updates", page: .about, title: "Updates", icon: "arrow.triangle.2.circlepath"),
+        .init(id: "about", page: .about, title: "Feedback and notes", icon: "text.bubble"),
         .init(id: "news", page: .about, title: "News by email", icon: "envelope.open"),
         .init(id: "developer", page: .about, title: "Developer", icon: "hammer"),
 
@@ -963,6 +965,12 @@ enum SettingsIndex {
               title: "Cookies and sign-ins", detail: "Signs you out of every site", words: ["cookies", "sign out"]),
         .init(id: "clear.cache", group: "clear", icon: "internaldrive",
               title: "Cache", detail: "Only the saved copies of pages' pictures and files", words: ["clear cache", "empty caches", "cache storage"]),
+
+        // Extensions
+        .init(id: "extensions.fetch", group: "extensions", icon: "person.crop.circle.badge.checkmark",
+              title: "Extensions send your sign-ins", detail: "An extension's requests to sites it may read carry your cookies, as in Chrome",
+              more: "Off, some extensions can't see you're signed in.",
+              keys: ["extensions.credentialedFetch"], words: ["cookies", "login", "sign in"]),
 
         // Keyboard & Mouse
         // Drawn with the shortcut list; also reachable from Find a setting.

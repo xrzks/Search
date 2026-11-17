@@ -455,7 +455,7 @@ struct SettingsPanel: View {
             ScrollViewReader { reader in
                 ScrollView {
                     VStack(alignment: .leading, spacing: 22) {
-                        if searching { results } else { section(page) }
+                        if searching { AnyView(results) } else { section(page) }
                     }
                     .environment(\.ruleInset, 0)
                     .padding(.bottom, 24)
@@ -501,6 +501,7 @@ struct SettingsPanel: View {
             }
         case .extensions:
             ExtensionsPage(browser: browser)
+            groups(of: page)
         case .ai:
             if AI.shipped { AISettings(browser: browser, prefs: prefs) }
         case .whatsNew:
@@ -871,7 +872,7 @@ struct SettingsPanel: View {
         case .browsing: browsingControl(item.id)
         case .spaces: spacesControl(item.id)
         case .passwords, .privacy: keptControl(item.id)
-        case .keyboard, .about: otherControl(item.id)
+        case .keyboard, .about, .extensions: otherControl(item.id)
         default: EmptyView()
         }
     }
@@ -1380,6 +1381,7 @@ struct SettingsPanel: View {
         case "about.feedback": Pill("Send Feedback") { Links.writeFeedback() }
         case "about.notes": Pill("What's New…") { browser.lead(to: InternalPage(.notes)) }
         case "developer.local": Switch(on: $prefs.developerLocal)
+        case "extensions.fetch": Switch(on: $prefs.sendsSignIns)
         case "bench": Switch(on: $prefs.bench)
         case "agents": Switch(on: $prefs.agents)
         case "news.updates": OptInSettingsField(betaOnly: false) { _ = browser.open($0, foreground: true) }
