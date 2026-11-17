@@ -554,7 +554,8 @@ enum Browsers {
     /// out in.
     static func host(for browser: Browser) -> NSView {
         if browser.isPopup {
-            let view = NSHostingView(rootView: PopupWindowView(browser: browser).frame(minWidth: 200, minHeight: 150))
+            let view = NSHostingView(rootView: PopupWindowView(browser: browser).frame(minWidth: 200, minHeight: 150)
+                .tint(Palette.accent))
             view.sizingOptions = [.minSize]
             return view
         }
