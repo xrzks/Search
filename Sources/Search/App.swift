@@ -1543,6 +1543,8 @@ struct ContentView: View {
             BookmarkMenu.shared.start(for: browser)
             Browsers.watchFrames()
         }
+        // 0x26f's accent, for what SwiftUI tints (Theme.swift).
+        .tint(Palette.accent)
     }
 
     /// Give the keyboard back to the page once the field is done with it.
