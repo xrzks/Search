@@ -19,7 +19,6 @@ struct SideBar: View {
     @ObservedObject var browser: Browser
     @ObservedObject var prefs: Preferences
     @ObservedObject private var agents = AgentControl.shared
-    @ObservedObject private var updater = Updater.shared
     @Environment(\.colorScheme) private var colourScheme
     /// On the window's ground, beside the page's card (see CardEdge): the
     /// ground's colour and no edge of its own, the card's edge being the line.
@@ -435,8 +434,7 @@ struct SideBar: View {
                 $0.modifier(EndInset(bottom: footHeight))
             }
             .padding(.bottom, CGFloat(browser.players.count) * (rowHeight + SideBar.playerGap)
-                     + (!icons ? agentCards : 0)
-                     + (updateHere ? rowHeight + SideBar.playerGap : 0))
+                     + (!icons ? agentCards : 0))
 
             VStack(spacing: 0) {
                 Spacer()
@@ -451,14 +449,6 @@ struct SideBar: View {
                 // One row for each tab playing out of sight, the newest on top.
                 ForEach(browser.players, id: \.id) { tab in
                     PlayerRow(browser: browser, prefs: prefs, tab: tab)
-                        .padding(.horizontal, 10)
-                        .padding(.bottom, SideBar.playerGap)
-                        .transition(.opacity)
-                }
-                // A newer Search waiting: "Update ready" and Restart, just
-                // above the doors (UpdateNotice).
-                if updateHere {
-                    UpdateNoticeRow(prefs: prefs)
                         .padding(.horizontal, 10)
                         .padding(.bottom, SideBar.playerGap)
                         .transition(.opacity)
@@ -2308,9 +2298,6 @@ struct SideBar: View {
     private var agentCards: CGFloat {
         agents.shown(in: browser).reduce(0) { $0 + AgentStatus.cardHeight(row: rowHeight, auto: $1.auto) + SideBar.playerGap }
     }
-    /// "Update ready" is showing at the foot (UpdateNotice); not in the
-    /// column of icons, where there is no room for its words.
-    private var updateHere: Bool { !icons && UpdateNotice.shown(updater, prefs) != nil }
     /// An agent's card is showing in this window (AgentControl).
     private var agentHere: Bool { !agents.shown(in: browser).isEmpty }
 

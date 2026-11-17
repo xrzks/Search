@@ -228,7 +228,6 @@ enum Retired {
         .init(key: "tabs.newAfterLast", icon: "plus.rectangle.on.rectangle", title: "Leave a new tab when the last tab closes", builtIn: true),
         .init(key: "meet.pip", icon: "person.2.crop.square.stack", title: "Google Meet's own mini window", builtIn: true),
         .init(key: "swipe.history", icon: "hand.draw", title: "Hold a swipe to pick from history", builtIn: true),
-        .init(key: "update.notice", icon: "arrow.down.circle", title: "Show when an update is ready", builtIn: true),
         .init(key: "tabs.reading", icon: "text.line.first.and.arrowtriangle.forward", title: "Show how far you've read", builtIn: false),
         .init(key: "tabs.give", icon: "hand.point.up.left", title: "Tabs give when pressed", builtIn: false),
         .init(key: "reader.twins", icon: "doc.text", title: "Read the site's own Markdown", builtIn: false),
@@ -297,7 +296,6 @@ extension Preferences {
         case "tabs.newAfterLast": return \.newTabAfterLast
         case "meet.pip": return \.meetPiP
         case "swipe.history": return \.holdsHistory
-        case UpdateNotice.key: return \.showsUpdateReady
         case "tabs.reading": return \.showsReading
         case "tabs.give": return \.tabsGive
         case "reader.twins": return \.readsTwins
@@ -1733,27 +1731,6 @@ final class Preferences: ObservableObject {
     @Published var keepsWindow: Bool {
         didSet { store.set(keepsWindow, forKey: "fullscreen.keepsWindow") }
     }
-    /// A newer build is fetched, checked and put in place on its own, as it
-    /// always was. Off, Search still looks every hour and says so, and waits
-    /// for Install in Settings (see Updater.installsOnItsOwn).
-    @Published var installsUpdates: Bool {
-        didSet {
-            store.set(installsUpdates, forKey: Updater.installKey)
-            // Switched back on with one waiting: it goes in now.
-            if installsUpdates { Updater.shared.install() }
-        }
-    }
-    /// "Update ready" at the foot of the column, or a pill at the far end
-    /// of the strip, while a newer build waits (UpdateNotice.swift). On
-    /// unless switched off: it only shows when an update is really there.
-    @Published var showsUpdateReady: Bool {
-        didSet { store.set(showsUpdateReady, forKey: UpdateNotice.key) }
-    }
-    /// The build whose notice was put away (its × or Hide): hidden until a
-    /// newer one is ready. 0 for none.
-    @Published var updateHiddenBuild: Int {
-        didSet { store.set(updateHiddenBuild, forKey: UpdateNotice.hiddenKey) }
-    }
     /// Separate sets of tabs, each with its own sign-ins (see Spaces.swift).
     /// Off unless asked for.
     @Published var usesSpaces: Bool {
@@ -2331,9 +2308,6 @@ final class Preferences: ObservableObject {
         playsSound = store.bool(forKey: Preferences.soundKey)
         translateTarget = store.string(forKey: "translate.target") ?? ""
         translateAlways = Set(store.stringArray(forKey: PageTranslator.alwaysKey) ?? [])
-        installsUpdates = store.object(forKey: Updater.installKey) as? Bool ?? true
-        showsUpdateReady = Retired.on(UpdateNotice.key, store)
-        updateHiddenBuild = store.integer(forKey: UpdateNotice.hiddenKey)
         peeksLinks = store.object(forKey: "links.peek") as? Bool ?? true
         peekClick = store.string(forKey: "links.peekClick").flatMap(PeekClick.init(rawValue:)) ?? .shift
         peekStays = store.bool(forKey: "links.peek.stays")

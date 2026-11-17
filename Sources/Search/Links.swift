@@ -36,8 +36,8 @@ final class Links: NSObject, NSApplicationDelegate {
 
     @MainActor private static var askingToQuit = false
 
-    /// Only the user's Quit command asks; updater and system termination
-    /// still go straight through the existing cleanup below.
+    /// Only the user's Quit command asks; system termination still goes
+    /// straight through the existing cleanup below.
     ///
     /// Asks whenever Settings › General › Ask before quitting is on, or while
     /// any download is still running so ⌘Q doesn't silently stop it (#1528,
@@ -75,7 +75,7 @@ final class Links: NSObject, NSApplicationDelegate {
     /// closed for good, whose tabs would go (see Browsers.closing).
     func applicationShouldTerminate(_ sender: NSApplication) -> NSApplication.TerminateReply {
         guard MainActor.assumeIsolated({ Tab.reviewMarkdownChanges(in: Browsers.all.flatMap(\.tabsWithMarkdownDrafts)) }) else {
-            MainActor.assumeIsolated { Updater.shared.cancelRelaunch() }
+            MainActor.assumeIsolated { Updater.cancelRelaunch() }
             return .terminateCancel
         }
         let waiting = MainActor.assumeIsolated { Browser.cancelAllFileImports() }
@@ -134,7 +134,7 @@ final class Links: NSObject, NSApplicationDelegate {
         // No app an extension started stays running once Search has gone,
         // as with Chrome (idea 1549).
         if #available(macOS 15.4, *) { ExtensionNative.stopAll() }
-        MainActor.assumeIsolated { Updater.shared.relaunchAfterQuit() }
+        MainActor.assumeIsolated { Updater.relaunchAfterQuit() }
     }
 
     /// The nearest thing to a crash reporter a browser with no server can
