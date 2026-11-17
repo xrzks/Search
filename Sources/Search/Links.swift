@@ -36,8 +36,8 @@ final class Links: NSObject, NSApplicationDelegate {
 
     @MainActor private static var askingToQuit = false
 
-    /// Only the user's Quit command asks; updater and system termination
-    /// still go straight through the existing cleanup below.
+    /// Only the user's Quit command asks; system termination still goes
+    /// straight through the existing cleanup below.
     ///
     /// Asks whenever Settings › General › Ask before quitting is on, or while
     /// any download is still running so ⌘Q doesn't silently stop it (#1528,
