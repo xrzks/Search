@@ -3680,6 +3680,7 @@ final class Browser: NSObject, ObservableObject {
             Shield.shared.compile()
             CaptivePortal.shared.setEnabled(prefs.detectsCaptivePortals)
             CustomFilters.shared.start()
+            Shield.shared.choose(prefs.shieldLists)
             if #available(macOS 15.4, *) { Extensions.shared.start(for: self) }
             if prefs.bench {
                 Bench.shared.start(for: self)
@@ -4089,6 +4090,15 @@ final class Browser: NSObject, ObservableObject {
                 Shield.shared.enabled = on
                 Shield.shared.apply()
                 announce(on ? "Ads and trackers blocked" : "Blocking off — reload to see the difference")
+            }
+            .store(in: &bag)
+        // The bigger lists, switched in Settings: every window hears it, and
+        // choosing the same lists again changes nothing.
+        prefs.$blocksMoreTrackers.combineLatest(prefs.$blocksMoreAds)
+            .dropFirst()
+            .sink { [weak self] _, _ in
+                // After the didSet, so shieldLists reads the new values.
+                DispatchQueue.main.async { if let self { Shield.shared.choose(self.prefs.shieldLists) } }
             }
             .store(in: &bag)
 

@@ -7,6 +7,36 @@ import WebKit
 // A content rule list is enforced inside WebKit's networking, before a request
 // is made and before a stylesheet is applied, so this costs nothing at run time
 // in the way a JavaScript blocker does.
+//
+// In this fork, two bigger lists can go with it: EasyPrivacy and EasyList,
+// turned into WebKit's rules when Search is built (blocklists.py) and
+// carried in the app, never fetched by Search itself. Each is a list of its
+// own beside Shield's, switched in Settings › Privacy › Blocking, and goes
+// on and off with it: for every site, or for none where it is paused.
+
+/// The bigger lists, as this build carries them.
+enum ShieldList: String, CaseIterable {
+    case easyprivacy, easylist
+
+    /// Its rules in the app, when build.sh could fetch the list: WebKit's
+    /// JSON, deflated.
+    var file: URL? { Bundle.main.url(forResource: rawValue, withExtension: "rules", subdirectory: "Blocking") }
+
+    /// The JSON, and a hash of the file it came from, which names the
+    /// compiled list. Several megabytes: never on the main thread.
+    func rules() -> (json: String, hash: String)? {
+        guard let file, let packed = try? Data(contentsOf: file),
+              let data = try? (packed as NSData).decompressed(using: .zlib) as Data,
+              let json = String(data: data, encoding: .utf8)
+        else { return nil }
+        return (json, SHA256.hash(data: packed).map { String(format: "%02x", $0) }.joined())
+    }
+
+    /// The ones this build has; Settings offers only those.
+    static let inBuild: Set<ShieldList> = Set(allCases.filter { $0.file != nil })
+
+    var identifierPrefix: String { "fork-shield-\(rawValue)-" }
+}
 
 @MainActor
 final class Shield: ObservableObject {
@@ -29,6 +59,14 @@ final class Shield: ObservableObject {
     private var customLists: [WKContentRuleList] = []
     private var preparing = false
     private var restoringCustomFilters = false
+
+    /// The bigger lists compiled so far, and the ones being compiled.
+    private var bigger: [ShieldList: WKContentRuleList] = [:]
+    private var compiling: Set<ShieldList> = []
+    /// What went wrong with one of them, for its row in Settings.
+    @Published private(set) var biggerTrouble: [ShieldList: String] = [:]
+    /// The ones switched on in Settings (see choose).
+    private(set) var chosen: Set<ShieldList> = []
 
     // The list is prepared in the background at launch, and a page that
     // starts loading before it is ready makes its first requests without
@@ -122,6 +160,7 @@ final class Shield: ObservableObject {
         var host: String?
         var builtIn: WKContentRuleList?
         var custom: [WKContentRuleList] = []
+        var bigger: [WKContentRuleList] = []
     }
 
     private let pages = NSMapTable<WKUserContentController, Page>.weakToStrongObjects()
@@ -138,6 +177,7 @@ final class Shield: ObservableObject {
     private func set(_ controller: WKUserContentController, page: Page, on: Bool) {
         let builtIn = on ? list : nil
         let custom = on ? customLists : []
+        let bigger = on ? inForce : []
         if page.builtIn !== builtIn {
             if let old = page.builtIn { controller.remove(old) }
             if let builtIn { controller.add(builtIn) }
@@ -148,12 +188,83 @@ final class Shield: ObservableObject {
             custom.forEach { controller.add($0) }
             page.custom = custom
         }
+        if !page.bigger.elementsEqual(bigger, by: { $0 === $1 }) {
+            page.bigger.forEach { controller.remove($0) }
+            bigger.forEach { controller.add($0) }
+            page.bigger = bigger
+        }
     }
 
     func setCustomList(_ lists: [WKContentRuleList]) {
         guard !customLists.elementsEqual(lists, by: { $0 === $1 }) else { return }
         customLists = lists
         apply()
+    }
+
+    /// The bigger lists a page with blocking on gets: the ones chosen and
+    /// ready.
+    private var inForce: [WKContentRuleList] {
+        ShieldList.allCases.filter(chosen.contains).compactMap { bigger[$0] }
+    }
+
+    /// The bigger lists switched on in Settings: compiled the first time
+    /// they are wanted (a few seconds; WebKit keeps the result), and from
+    /// then on in every page with blocking on, from its next request.
+    func choose(_ lists: Set<ShieldList>) {
+        chosen = lists.intersection(ShieldList.inBuild)
+        for wanted in chosen where bigger[wanted] == nil { compile(wanted) }
+        apply()
+    }
+
+    private func compile(_ which: ShieldList) {
+        guard let store, which.file != nil, !compiling.contains(which) else { return }
+        compiling.insert(which)
+        biggerTrouble[which] = nil
+        // Shield lives as long as Search: held throughout, not weakly.
+        Task.detached(priority: .utility) {
+            guard let (json, hash) = which.rules() else {
+                await MainActor.run { self.failed(which, "This build's list couldn't be read") }
+                return
+            }
+            let identifier = which.identifierPrefix + hash
+            await MainActor.run {
+                store.lookUpContentRuleList(forIdentifier: identifier) { found, _ in
+                    MainActor.assumeIsolated {
+                        if let found {
+                            self.ready(which, found, store: store)
+                            return
+                        }
+                        store.compileContentRuleList(forIdentifier: identifier, encodedContentRuleList: json) { compiled, error in
+                            MainActor.assumeIsolated {
+                                guard let compiled else {
+                                    self.failed(which, error?.localizedDescription ?? "Compiling the list failed")
+                                    return
+                                }
+                                self.ready(which, compiled, store: store)
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    private func failed(_ which: ShieldList, _ why: String) {
+        compiling.remove(which)
+        biggerTrouble[which] = why
+    }
+
+    private func ready(_ which: ShieldList, _ compiled: WKContentRuleList, store: WKContentRuleListStore) {
+        compiling.remove(which)
+        bigger[which] = compiled
+        apply()
+        // The list from an earlier build goes; only ours, and only that one.
+        let current = compiled.identifier
+        store.getAvailableContentRuleListIdentifiers { identifiers in
+            for old in identifiers ?? [] where old != current && old.hasPrefix(which.identifierPrefix) {
+                store.removeContentRuleList(forIdentifier: old) { _ in }
+            }
+        }
     }
 
     /// Third parties whose only job is to watch or to sell. First-party
