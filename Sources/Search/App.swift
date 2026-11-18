@@ -679,8 +679,9 @@ private struct QuitAndHelp: Commands {
             }
             .keyboardShortcut("q", modifiers: .command)
         }
+        // Upstream's Send Feedback wrote to Office Commun about a build they
+        // didn't make; the fork leaves it out of the Help menu.
         CommandGroup(replacing: .help) {
-            Button("Send Feedback…") { Links.writeFeedback() }
             Button("Search Website") { Links.openWebsite() }
             // For now, until the iPhone beta opens (IPhoneAsk.swift).
             if iphoneAsk {
