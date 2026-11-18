@@ -72,13 +72,15 @@ enum Identity {
 
 /// The app's entry point, in place of upstream's `Start`: as the keeper of a
 /// pairing with Apple Passwords (AppleKeeper.swift), before anything of the
-/// app is made, or as Search, with what upstream left behind brought over
-/// before SwiftUI starts.
+/// app is made, or as Search: what upstream left behind is brought over before
+/// SwiftUI starts, and the sites not kept are forgotten (Forget.swift), then
+/// Search runs as it always has.
 @main
 enum Launch {
     static func main() {
         if #available(macOS 15.4, *) { AppleKeeper.runIfAsked() }
         Identity.carryOver()
+        Forget.atLaunch()
         SearchApp.main()
     }
 }
