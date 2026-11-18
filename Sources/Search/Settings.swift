@@ -876,6 +876,8 @@ struct SettingsPanel: View {
                 : item.detail
         case "pins.meetings" where meetingsDenied: return "Calendars access is off in System Settings › Privacy & Security"
         case "shield": return shield.trouble ?? item.detail
+        case "shield.easyprivacy": return shield.biggerTrouble[.easyprivacy] ?? item.detail
+        case "shield.easylist": return shield.biggerTrouble[.easylist] ?? item.detail
         case "arc.import": return arcHere ? item.detail : "Arc isn't on this Mac. Bring Things Over can read an export"
         case SpotifyPlayer.settingKey:
             // Denied once in macOS's question: say where to allow it again.
@@ -1509,6 +1511,8 @@ struct SettingsPanel: View {
                 prefs.fillsCards = true
             }))
         case "shield": Switch(on: $prefs.shielded)
+        case "shield.easyprivacy": Switch(on: $prefs.blocksMoreTrackers)
+        case "shield.easylist": Switch(on: $prefs.blocksMoreAds)
         case "sites.keep": Switch(on: Binding(get: { !prefs.keepsSignIns }, set: { prefs.keepsSignIns = !$0 }))
         case "privacy.clickIDs": Switch(on: $prefs.removesClickIDs)
         case "privacy.campaignTags": Switch(on: $prefs.removesCampaignTags)
