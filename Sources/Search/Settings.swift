@@ -1273,6 +1273,7 @@ struct SettingsPanel: View {
         case "shield": Switch(on: $prefs.shielded)
         case "sites.keep": Switch(on: Binding(get: { !prefs.keepsSignIns }, set: { prefs.keepsSignIns = !$0 }))
         case "privacy.clickIDs": Switch(on: $prefs.removesClickIDs)
+        case "privacy.campaignTags": Switch(on: $prefs.removesCampaignTags)
         case "privacy.gpc": Switch(on: $prefs.sendsPrivacySignal)
         case "privacy.httpsFirst":
             HStack(spacing: 16) {
