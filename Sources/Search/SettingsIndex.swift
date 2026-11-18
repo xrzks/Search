@@ -1093,6 +1093,14 @@ enum SettingsIndex {
               title: "Block ads and trackers", detail: "Stops companies that only track you, and YouTube's ads",
               more: "On YouTube, the ads announced in the player's own data are taken out before the video starts. Turn it off for a site and its subdomains in Sites it's off for, or use the site card. You can also add your own filters here.",
               keys: ["shield", "shield.custom"], words: ["adblock", "ad blocker", "ads", "youtube", "allowlist", "whitelist", "filters", "easylist", "ublock"]),
+        .init(id: "shield.easyprivacy", group: "blocking", icon: "eye.trianglebadge.exclamationmark",
+              title: "Block more trackers", detail: "EasyPrivacy's list of tens of thousands, as of this build",
+              more: "Brought in when Search is built and never fetched by Search itself, so it is as new as the build. Off for a site with the rest of the blocking, in its card.",
+              keys: ["shield.easyprivacy"], words: ["easyprivacy", "filter list", "tracker list", "ublock", "trackers"], parent: "shield"),
+        .init(id: "shield.easylist", group: "blocking", icon: "rectangle.badge.xmark",
+              title: "Block more ads", detail: "EasyList's list, as of this build. It hides boxes on pages too",
+              more: "Brought in when Search is built and never fetched by Search itself. Now and then it hides something a site needs: turn blocking off for that site in its card.",
+              keys: ["shield.easylist"], words: ["easylist", "filter list", "ad list", "ublock", "ads"], parent: "shield"),
         .init(id: "sites.keep", group: "blocking", icon: "eye.slash",
               title: "Stop trackers following you between sites", detail: "Off unless turned on, as in Chrome. Private tabs keep it on",
               more: "On, as in Safari, a site you mostly reach from a tracker's link (YouTube from Google, GitHub from a sign-in button) can lose its saved preferences, and in time its sign-in, after a week of browsing without a click or typing on it. Off, sites you rarely open keep their sign-ins, and trackers inside other sites can follow you across them again, as in Chrome.",
@@ -1338,6 +1346,8 @@ enum SettingsIndex {
         case "privacy.clickIDs": return ClickIDs.possible
         case "privacy.gpc": return PrivacySignal.possible
         case "tabs.tidy": return TidyTitles.available
+        case "shield.easyprivacy": return ShieldList.inBuild.contains(.easyprivacy)
+        case "shield.easylist": return ShieldList.inBuild.contains(.easylist)
         default: return true
         }
     }
@@ -1482,6 +1492,7 @@ enum SettingsIndex {
         case InWindowFullScreen.key: return InWindowFullScreen.available
         case "fullscreen.keepsWindow":
             return !prefs.fullScreenInWindow || !InWindowFullScreen.available
+        case "shield.easyprivacy", "shield.easylist": return prefs.shielded
         default: return true
         }
     }
@@ -1547,6 +1558,7 @@ enum SettingsIndex {
         case "pins.folderPeek": return "Only with the tabs down a side or tab groups on"
         case "pins.slash", "pins.listedTiles", "pins.folderKeepsOpen": return "Only with Pinned rows on"
         case "fullscreen.keepsWindow": return "Only when Full screen in this window is off"
+        case "shield.easyprivacy", "shield.easylist": return "Only with Block ads and trackers on"
         default: return "Only with the tabs down a side"
         }
     }
