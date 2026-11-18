@@ -145,7 +145,8 @@ with the pages held where they are, since a colour is only asked again when the
 appearance changes. `Theme.swift` (new), `Design.swift`, `Prefs.swift`,
 `Settings.swift`, `SettingsIndex.swift`, `Reader.swift`, `Inspector.swift`,
 `Browser.swift`, `Spaces.swift`, `Peek.swift`, `MeCard.swift`, `Windows.swift`,
-`Bench.swift` (`colours` in `ui` and `probe`)
+`Bench.swift` (`colours` in `ui` and `probe`),
+`Tests/SearchTests/FollowFileTests.swift`
 
 **Fixes from the review** (2026-11-17). What the privacy review found.
 
@@ -159,13 +160,14 @@ appearance changes. `Theme.swift` (new), `Design.swift`, `Prefs.swift`,
   upstream's DMG in its place. The check, download and swap-in are gone, with
   the Check for Updates… menu item, the Updates rows in Settings › About and the
   bench's `update` command; the fork is updated by rebuilding. `Updater.swift`
-  keeps only the version, build, team and Developer ID requirement other files
-  read. Upstream's `README.md` and `SECURITY.md` still describe the updater,
-  left as they are so merges stay clean. `Updater.swift`, `App.swift`,
-  `Browser.swift`, `Prefs.swift`, `Settings.swift`, `SettingsIndex.swift`,
-  `Bench.swift`, `Welcome.swift`, `Links.swift`, `AIEngine.swift` (comments),
-  `bench-mcp`, `Tests/SearchTests/VaultAndUpdaterTests.swift`,
-  `Tests/bench_mcp.py`, `Tests/settings_layout.py`
+  keeps only the version and build other files read (the team and Developer ID
+  requirement it also kept went with the On this Mac AI). Upstream's `README.md`
+  and `SECURITY.md` still describe the updater, left as they are so merges stay
+  clean. `Updater.swift`, `App.swift`, `Browser.swift`, `Prefs.swift`,
+  `Settings.swift`, `SettingsIndex.swift`, `Bench.swift`, `Welcome.swift`,
+  `Links.swift`, `AIEngine.swift` (comments), `bench-mcp`,
+  `Tests/SearchTests/VaultAndUpdaterTests.swift`, `Tests/bench_mcp.py`,
+  `Tests/settings_layout.py`
 - _Non-interactive sign-in flows only where the extension has access._
   `identity.launchWebAuthFlow` run out of sight now needs the extension's host
   permission for the URL (`ExtensionFetch.granted`) and passes
