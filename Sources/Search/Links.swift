@@ -226,6 +226,8 @@ final class Links: NSObject, NSApplicationDelegate {
                 || Self.leftoverKeeper {
                 Task { await ApplePasswords.shared.resume() }
             }
+            // The sites you've left, forgotten while Search runs too (Forget.swift).
+            Forget.Running.shared.start()
         }
         let plain = notification.userInfo?[NSApplication.launchIsDefaultUserInfoKey] as? Bool ?? true
         if !plain {
