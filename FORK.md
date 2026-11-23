@@ -274,13 +274,6 @@ floating-video exceptions, the same set as Forget choices) and the host on each
 download's row; the downloads stay listed. `Browser.swift`, `Curtain.swift`,
 `CaptureChoices.swift`, `Loot.swift`
 
-**A smaller icon index** (2026-11-17). `icons/pages.json` is capped at
-`History.cap` (2,000 instead of 4,000), and a page History prunes leaves it,
-unless a tab, pin or bookmark is on it, or it is the last page of such a site.
-`Icons.swift`, `History.swift`, `Pins.swift`,
-`Tests/HistoryRegression/Stubs.swift`,
-`Tests/SearchTests/FaviconMemoryTests.swift`
-
 **Ephemeral session** (2026-11-17). `ProxyNetwork.session` is built on
 `URLSessionConfiguration.ephemeral`: the browser's own requests, the Web
 Store's among them, keep no cookies or cache on disk. `Proxy.swift`
