@@ -185,14 +185,15 @@ enum Retired {
     /// that would send a fresh choice.
     nonisolated(unsafe) static var synced = Store.testing
 
-    /// On unless a line says off.
+    /// On unless a line says off. Held elsewhere by this fork
+    /// (Hardcoded.swift), that value is what a test sees without a line.
     nonisolated static func on(_ key: String, _ store: UserDefaults = Store.settings) -> Bool {
-        honoured ? store.object(forKey: key) as? Bool ?? true : true
+        honoured ? store.object(forKey: key) as? Bool ?? true : Hardcoded.held(key) ?? true
     }
 
     /// Off unless a line says on.
     nonisolated static func off(_ key: String, _ store: UserDefaults = Store.settings) -> Bool {
-        honoured ? store.bool(forKey: key) : false
+        honoured ? store.bool(forKey: key) : Hardcoded.held(key) ?? false
     }
 
     /// A switch that was taken out, as it was titled in Settings.
@@ -250,8 +251,9 @@ enum Retired {
 
     /// The switches whose line says otherwise than what is built in: the
     /// "Your earlier choices" rows. None for anyone who never touched one.
+    /// None in this fork either, where General is gone (Hardcoded.swift).
     static func earlier(_ store: UserDefaults = Store.settings) -> [Switch] {
-        guard honoured else { return [] }
+        guard honoured, Hardcoded.offers(.general) else { return [] }
         return switches.filter { item in chosen(item.key, store).map { $0 != item.builtIn } ?? false }
     }
 }
