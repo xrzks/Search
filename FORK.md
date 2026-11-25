@@ -21,6 +21,15 @@ to [Changes](#changes-from-upstream) with the files it touches once it lands.
 
 Newest first. Each entry: what changed, why, and the files it touches.
 
+**The field from any app over a hidden Search** (2026-11-25). With Search
+hidden (⌘H, or a tool that hides the apps behind a maximised window), the key
+brought the field up and every browser window with it: a window that can hide
+unhides its app when it comes on screen. The panel no longer hides with the
+app (`canHide = false`), so it comes up alone over the app in front and Search
+stays hidden; Return still brings Search forward. The panel asking which space
+a link opens in is the same panel and unhides Search itself, as before.
+`Launcher.swift` (`LauncherPanel`)
+
 **No iPhone beta prompts** (2026-11-23). Upstream 1.0.19 asks for an email for
 its iPhone beta in Help › Search for iPhone…, under the About window's version,
 and on a blank tab for three days; one press sends the address to upstream's
