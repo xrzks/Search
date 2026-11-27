@@ -942,9 +942,10 @@ struct Fold: View {
     /// right-click menu, the column's own, or a menu opened from either.
     /// Folding the column would take it along, or leave a card hanging from
     /// a column that had gone, so it holds the column out wherever the
-    /// pointer goes, on the way to a menu beside it included (#88).
+    /// pointer goes, on the way to a menu beside it included (#88). Also the
+    /// card ⇧⌘B brought the column out for, before it opens.
     private var holding: Bool {
-        if browser.bookmarksOpen { return true }
+        if browser.bookmarksOpen || browser.bookmarkCardComing { return true }
         if #available(macOS 15.4, *), Extensions.of(browser.profileID).menuOpen { return true }
         if SiteCardPanel.isShown(in: browser.window) { return true }
         return OpenMenus.isOpen
