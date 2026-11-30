@@ -326,7 +326,9 @@ still on by default. `Prefs.swift`, `Settings.swift`, `SettingsIndex.swift`,
 **Clear History clears more** (2026-11-17). Also hidden elements
 (`hidden.json`), every site's permission answers (`capture.*` and the
 floating-video exceptions, the same set as Forget choices) and the host on each
-download's row; the downloads stay listed. `Browser.swift`, `Curtain.swift`,
+download's row; the downloads stay listed. Only when all history is cleared:
+upstream's shorter ranges (#1852) leave hidden elements and permissions, as
+they leave the sites' icons. `Browser.swift`, `Curtain.swift`,
 `CaptureChoices.swift`, `Loot.swift`
 
 **Ephemeral session** (2026-11-17). `ProxyNetwork.session` is built on
