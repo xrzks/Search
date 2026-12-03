@@ -388,8 +388,8 @@ final class MemoryShelf: CardShelf {
 /// presence) before it gives its data, so nothing in Search reads a number
 /// without Touch ID or the Mac's password, even by mistake.
 final class KeychainShelf: CardShelf {
-    private let cardService = "com.officecommun.search.cards"
-    private let addressService = "com.officecommun.search.addresses"
+    private let cardService = Identity.bundle + ".cards"
+    private let addressService = Identity.bundle + ".addresses"
     private let keychain: KeychainCalls
 
     init(keychain: KeychainCalls = KeychainCalls()) { self.keychain = keychain }
