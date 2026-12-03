@@ -503,7 +503,7 @@ protocol PairingStore: AnyObject {
 /// only apps signed as Search with its profile can read it.
 final class KeychainPairings: PairingStore {
     static let shared = KeychainPairings()
-    private let service = "com.officecommun.search.apple-passwords-pairing"
+    private let service = Identity.bundle + ".apple-passwords-pairing"
 
     private var query: [String: Any] {
         [kSecClass as String: kSecClassGenericPassword,
