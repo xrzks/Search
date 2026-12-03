@@ -21,6 +21,24 @@ to [Changes](#changes-from-upstream) with the files it touches once it lands.
 
 Newest first. Each entry: what changed, why, and the files it touches.
 
+**History forgotten at every launch** (2026-12-03). Sites you've left lose
+their cookies, but History still listed every page they had, for as long as
+it ranked among the 2,000 kept. Now, as with the sites, every launch starts
+with no history: before any window or history is made, so nothing reads it
+first, and at launch rather than at quit, so a crash or a force quit forgets
+just the same. What goes is the record of where you have been: every
+profile's history and every space's own (`history*.json`, a quarantined one
+among them), the tabs Search closed by itself (`archive*.json`), the searches
+learned from sites (`search-sites.json`), and, once launched, the host on
+each download's row. Not what Clear History also takes that is a choice
+rather than a record (hidden elements, permission answers, where links go),
+nor the sites' icons, which pins and bookmarks draw with. No setting, and no
+sparing of kept sites: the address field completes from bookmarks, pins and
+open tabs, and from what this session visited. Off in a test run, whose
+suites keep their history from one launch to the next.
+`ForgetHistory.swift` (new), `Identity.swift` (`Launch`), `Links.swift`
+(`applicationDidFinishLaunching`)
+
 **The bookmark card with the tabs folded away** (2026-11-27). ⇧⌘B with the
 column (or the strip) folded away kept the page without asking, filed in the
 folder picked last on the card, with only a word to say so: the card hangs
