@@ -228,6 +228,10 @@ final class Links: NSObject, NSApplicationDelegate {
             }
             // The sites you've left, forgotten while Search runs too (Forget.swift).
             Forget.Running.shared.start()
+            // Where the files fetched came from, forgotten with the history (ForgetHistory.swift).
+            if ForgetHistory.on {
+                for profile in Profiles.shared.list { Shared.forgetDownloadAddresses(of: profile.id) }
+            }
         }
         let plain = notification.userInfo?[NSApplication.launchIsDefaultUserInfoKey] as? Bool ?? true
         if !plain {
