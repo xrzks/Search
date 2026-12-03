@@ -212,8 +212,9 @@ tagged one, before the page arrives, is let have it. `Browser.swift` (`decide`,
 the folder in Application Support is "Search Fork" instead of "Search", so the
 fork and upstream keep their settings, WebKit data and keychain items apart and
 can be installed side by side. The first run under the new identifier brings the
-old one's over before anything else starts (`Launch`, now the app's entry point,
-in place of `@main` on `SearchApp`): the settings are copied, keys the new
+old one's over before anything else starts (`Launch`, now the app's entry point
+in place of upstream's `Start`, which still lets the Apple Passwords keeper,
+`AppleKeeper.runIfAsked`, go first): the settings are copied, keys the new
 domain already has standing; WebKit's data (`~/Library/WebKit/…`,
 `~/Library/HTTPStorages/…` and its cookies file) and the Application Support
 folder are moved, and whatever test runs of the new build left in the new places
@@ -222,13 +223,15 @@ behind. macOS's own choices are per identifier and don't follow: Search has to
 be chosen as the default browser again, and camera, microphone, location and
 Contacts are asked about again. Keychain services are named after the new
 identifier (AI keys, the proxy password, the bench's and the agents' marks, the
-agents trusted with Always allow); none of these could be kept by an ad-hoc
+agents trusted with Always allow, the Apple Passwords pairing, saved cards and
+addresses); none of these could be kept by an ad-hoc
 build before either. Test worlds keep their `com.officecommun.search.test.*`
 suites. `Search.passkeys.entitlements` still names upstream's team and
 identifier; it is only used with upstream's provisioning profile, which the fork
 doesn't have. `Identity.swift` (new), `App.swift`, `Store.swift` (`folder`,
 `ownContainer`), `AI.swift`, `Proxy.swift`, `Bench.swift`, `Prefs.swift`
-(`agentsMark`), `AgentTrust.swift` (`agents`), `build.sh` (`BUNDLE_ID`),
+(`agentsMark`), `AgentTrust.swift` (`agents`), `AppleKeeper.swift`
+(`KeychainPairings`), `Cards.swift` (`KeychainShelf`), `build.sh` (`BUNDLE_ID`),
 `fresh.sh`, `bench-mcp`, `Tests/bench_mcp.py`, `Tests/split_view.py`
 
 **No "On this Mac" AI** (2026-11-18). The AI add-on's own model ran in an engine
@@ -253,25 +256,6 @@ working tree other than Markdown, untracked files included, it stops unless
 given `--dirty`. `--test` runs `swift test` first and installs nothing if it
 fails. At the end it says the commit installed and how `build.sh` signed it (a
 Developer ID found in the keychain, or ad-hoc). `install.sh` (new)
-
-**Rosé Pine colours** (2026-11-17). Settings › Appearance › Colours: Search's
-own greys, or [Rosé Pine](https://rosepinetheme.com)'s, Dawn while the window is
-light and Moon while it is dark, so Light, Dark and Auto keep their meaning.
-Only what Search draws: the strip, the column, the panels, its own pages,
-reading mode (links in iris), the spaces' colours, the accent SwiftUI tints
-with, the autofill flash and, with Chrome's colors on, the Web Inspector. Pages
-keep their own colours (Dusk is untouched), and what macOS draws, menus, alerts,
-open and save panels, keeps the Mac's light or dark. Every `Palette` colour asks
-`Theme` first and falls back to its grey. The ground is Rosé Pine's surface and
-the frame around the card its base, so the card stands off what it sits on as
-with Search's greys; muted text is subtle, muted being too faint on Dawn. A
-change of colours takes the app to the other appearance and back in one turn,
-with the pages held where they are, since a colour is only asked again when the
-appearance changes. `Theme.swift` (new), `Design.swift`, `Prefs.swift`,
-`Settings.swift`, `SettingsIndex.swift`, `Reader.swift`, `Inspector.swift`,
-`Browser.swift`, `Spaces.swift`, `Peek.swift`, `MeCard.swift`, `Windows.swift`,
-`Bench.swift` (`colours` in `ui` and `probe`),
-`Tests/SearchTests/FollowFileTests.swift`
 
 **Disabled extensions left out of update checks** (2026-11-17). At each
 store check, once a day (sooner after one that failed), Google was sent the id
