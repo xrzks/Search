@@ -329,7 +329,8 @@ Settings › About › Developer says none is. Upstream's `README.md` and
 `Prefs.swift`, `Settings.swift`, `SettingsIndex.swift`, `Bench.swift`,
 `Welcome.swift`, `Links.swift`, `AIEngine.swift` (comments), `bench-mcp`,
 `Tests/SearchTests/VaultAndUpdaterTests.swift`,
-`Tests/SearchTests/UpdateNoticeTests.swift` (removed),
+`Tests/SearchTests/UpdateNoticeTests.swift`,
+`Tests/SearchTests/UpdaterPostQuantumTests.swift` (removed),
 `Tests/SearchTests/AgentCardTests.swift`, `Tests/bench_mcp.py`,
 `Tests/settings_layout.py`
 
