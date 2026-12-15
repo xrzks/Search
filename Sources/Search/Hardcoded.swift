@@ -23,7 +23,7 @@ enum Hardcoded {
         "layout.cards", "layout.cardsFullScreen", "toolbar.left", "tabs.compact",
         "scrollbars.fade", "sidebar.foldIcons", "motion.downloads",
         "sidebar.doorsUp", "helm.shown", "foot.shown",
-        "sidebar.foldButton", "sidebar.narrowIcons", "tabs.highContrast",
+        "sidebar.foldButton", "sidebar.narrowIcons", "sidebar.narrowIcons.helm", "tabs.highContrast",
         "tabs.pinCounts",
         // Tabs
         "tabs.switcherBehindFirst", "tabs.switcherLeavesOutPins", "tabs.mirror", "tabs.keepWindow",
@@ -71,6 +71,7 @@ enum Hardcoded {
         "column.newTab.hidden": true,
         "sidebar.foldButton": false,
         "sidebar.narrowIcons": false,
+        "sidebar.narrowIcons.helm": false,
         "tabs.highContrast": false,
         "tabs.reading": false,
         "tabs.pinCounts": false,
