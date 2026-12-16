@@ -69,7 +69,10 @@ Where upstream fixes a switch for everyone (`Retired`), the value held here
 wins, and upstream's "Your earlier choices" (General › Advanced, and the find field) lists nothing, since General is gone and the values written here would bring the gone rows back there. Upstream's rows, keys and controls are untouched; one list says what is
 gone, so a merge only meets the lines that ask it, and a row comes back by
 taking it off the list. Rows upstream adds later join the list as they come:
-back, forward and reload in the narrowed strip (2026-12-15), held off.
+back, forward and reload in the narrowed strip (2026-12-15), held off;
+remembering the last download folder, download speed, opened icons as pills,
+and listed pins as tiles (2026-12-16), held off; pinned squares held Boxy and
+Compact, and kept-awake tabs ringed (2026-12-16).
 `Hardcoded.swift` (new; `rows`, `fixed`, `pages`),
 `SettingsIndex.swift` (`offered`), `Settings.swift` (`Page.named`,
 `Page.blocks`), `Prefs.swift` (`Retired`, `earlier`), `App.swift`

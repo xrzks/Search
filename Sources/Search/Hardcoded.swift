@@ -16,7 +16,8 @@ enum Hardcoded {
         "general.default", "mail.webmail", "mail.default", "general.import",
         "icloud", "icloud.erase", "handoff", "sync", "quit.confirm",
         "downloads.folder", "downloads.ask", "downloads.button", "downloads.open",
-        "downloads.screenshots", "general.exportSpaces",
+        "downloads.screenshots", "general.exportSpaces", "downloads.rememberFolder",
+        "downloads.speed",
         // Themes
         "home.theme",
         // Appearance
@@ -24,17 +25,17 @@ enum Hardcoded {
         "scrollbars.fade", "sidebar.foldIcons", "motion.downloads",
         "sidebar.doorsUp", "helm.shown", "foot.shown",
         "sidebar.foldButton", "sidebar.narrowIcons", "sidebar.narrowIcons.helm", "tabs.highContrast",
-        "tabs.pinCounts",
+        "tabs.pinCounts", "sidebar.icons.pills", "pins.corner", "pins.size",
         // Tabs
         "tabs.switcherBehindFirst", "tabs.switcherLeavesOutPins", "tabs.mirror", "tabs.keepWindow",
         "home.tiles", "tabs.clickRenames", "pins.colours", "tabs.newPrivate",
-        "tabs.sleep.selfSaving",
+        "tabs.sleep.selfSaving", "tabs.keepAwakeRing",
         // Browsing
         "reader.follows", "meet.pip", "hiding.shapes", "pages.capture.copyOnly",
         // Spaces & Pins
         "arc.setup", "arc.import", "spaces", "spaces.commandNumbers", "spaces.buttons",
         "profiles", "profiles.oneWindow", "spaces.links", "links.ask", "note.spaceGradient",
-        "pins.preview", "newtab.high", "pins.sameTab",
+        "pins.preview", "newtab.high", "pins.sameTab", "pins.listedTiles",
         // Passwords
         "passkeys",
         // Keyboard & Mouse
@@ -53,6 +54,8 @@ enum Hardcoded {
         "mail.webmail": "none",
         "downloads.ask": false,
         "downloads.button": false,
+        "downloads.rememberFolder": false,
+        "downloads.speed": false,
         "home.theme": "off",
         "layout.cards": true,
         "layout.cardsFullScreen": false,
@@ -75,6 +78,9 @@ enum Hardcoded {
         "tabs.highContrast": false,
         "tabs.reading": false,
         "tabs.pinCounts": false,
+        "sidebar.icons.pills": false,
+        "pins.corner": PinCorner.boxy.rawValue,
+        "pins.size": PinSize.compact.rawValue,
         "tabs.give": false,
         "tabs.switcherBehindFirst": false,
         "tabs.switcherLeavesOutPins": true,
@@ -85,6 +91,7 @@ enum Hardcoded {
         "pins.colours": false,
         "tabs.newPrivate": false,
         "tabs.sleep.selfSaving": false,
+        "tabs.keepAwakeRing": true,
         "reader.twins": true,
         "reader.follows": true,
         "meet.pip": false,
@@ -98,6 +105,7 @@ enum Hardcoded {
         "pins.peek": true,
         "pins.preview": false,
         "pins.sameTab": false,
+        "pins.listedTiles": false,
         "newtab.high": true,
         "passkeys": false,
         "autoscroll": false,
