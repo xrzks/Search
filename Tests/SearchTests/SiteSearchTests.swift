@@ -49,4 +49,28 @@ final class SiteSearchTests: XCTestCase {
         // Saved with its @ by an older hand, it is the same shortcut.
         XCTAssertNotNil(Keyword.match("@yt cats", in: [Keyword(keyword: "@yt", template: keywords[0].template)]))
     }
+
+    /// "@yt " put in front of words already typed sends them to the site,
+    /// as Tab after "@yt" and then the words would.
+    func testASiteNamedBeforeWordsTakesThem() throws {
+        _ = NSApplication.shared
+        let browser = Browser(record: WindowRecord())
+        let kept = browser.prefs.keywords
+        defer {
+            browser.prefs.keywords = kept
+            browser.siteChip = nil
+            browser.closeAll()
+        }
+        browser.prefs.keywords = []
+        browser.prefs.searchesSites = true
+        let (site, words) = try XCTUnwrap(browser.siteWords(in: "@yt cats"))
+        XCTAssertEqual(site.name, "YouTube")
+        XCTAssertEqual(words, "cats")
+        XCTAssertEqual(browser.destination(for: "@yt cats")?.host(), "www.youtube.com")
+        XCTAssertEqual(browser.siteWords(in: "@red  red pandas ")?.1, "red pandas")
+        XCTAssertNil(browser.siteWords(in: "@yt "), "nothing after the site: Tab offers it")
+        XCTAssertNil(browser.siteWords(in: "@google maps"), "the whole of it names Google Maps")
+        XCTAssertNil(browser.siteWords(in: "yt cats"), "without the @ it is a search")
+        XCTAssertNil(browser.siteWords(in: "@zzqx cats"))
+    }
 }
