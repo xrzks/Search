@@ -539,6 +539,7 @@ final class Browser: NSObject, ObservableObject {
            let url = Engine.url(for: rest, template: keyword.template) {
             return url
         }
+        if let (site, rest) = siteWords(in: typed), let url = site.url(for: rest) { return url }
         return searchURL(for: typed)
     }
 
@@ -11462,7 +11463,7 @@ final class Browser: NSObject, ObservableObject {
             // switch says your engine, so words typed to Reddit never go to
             // Google, nor words typed to Google when DuckDuckGo is yours.
             guard Engine.bareHost(of: prefs.engine.template(custom: prefs.customEngine)) == site.host else { return nil }
-        } else if Keyword.match(typed, in: prefs.keywords) != nil {
+        } else if Keyword.match(typed, in: prefs.keywords) != nil || siteWords(in: typed) != nil {
             return nil
         }
         return EngineSuggest.url(for: words, engine: prefs.engine, custom: prefs.customSuggest,
@@ -11588,6 +11589,10 @@ final class Browser: NSObject, ObservableObject {
                 // A shortcut is a site put in the field, typed out: what you
                 // searched it for before, as under the site's chip.
                 let site = SearchSite(name: keyword.name, host: keyword.name, template: keyword.template)
+                let before = String(typed.prefix(while: { !$0.isWhitespace })) + " "
+                list += searchedOffers(for: rest, on: site, typedBefore: before)
+            } else if let (site, rest) = siteWords(in: typed), let asked = site.url(for: rest) {
+                list.append(Suggestion(key: typed, title: site.name, url: asked, kind: .search))
                 let before = String(typed.prefix(while: { !$0.isWhitespace })) + " "
                 list += searchedOffers(for: rest, on: site, typedBefore: before)
             } else if let asked = searchURL(for: typed) {
@@ -11775,12 +11780,34 @@ final class Browser: NSObject, ObservableObject {
         }
     }
 
+    /// "@yt cats", typed out or with "@yt " put in front of words already
+    /// in the field: the site the first word names, as "@yt" alone offers
+    /// it, and the words after it. Not when the whole of it names a site
+    /// ("@google maps" is Google Maps, offered for Tab), nor with nothing
+    /// after the site. A site shortcut from Settings answers first
+    /// (Keyword.match).
+    func siteWords(in typed: String) -> (SearchSite, String)? {
+        guard typed.hasPrefix("@"), let space = typed.firstIndex(where: \.isWhitespace) else { return nil }
+        let rest = typed[space...].trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !rest.isEmpty, siteNamed(by: typed) == nil,
+              let site = siteNamed(by: String(typed[..<space])) else { return nil }
+        return (site, rest)
+    }
+
     /// Tab with a site offered: the site goes into the field as a chip, and
-    /// what was typed to name it is let go. True when it did.
+    /// what was typed to name it is let go. With words after the site
+    /// ("@yt cats"), the site goes into the chip and the words stay. True
+    /// when it did.
     func lockSiteOffer() -> Bool {
-        guard prefs.searchesSites, siteChip == nil, let site = siteOffer else { return false }
-        siteOffer = nil
-        typed = ""
+        guard prefs.searchesSites, siteChip == nil else { return false }
+        if let site = siteOffer {
+            siteOffer = nil
+            typed = ""
+            siteChip = site
+            return true
+        }
+        guard let (site, rest) = siteWords(in: typed) else { return false }
+        typed = rest
         siteChip = site
         return true
     }

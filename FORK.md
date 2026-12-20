@@ -123,9 +123,16 @@ to its site, so "red" or "yt cats" never reached the engine as typed. Both now
 take an @ in front: "@red" then Tab searches Reddit, "@yt cats" goes to
 YouTube, and "red" or "yt cats" is a search. With the @ saying so, one letter
 is enough ("@x"). Shortcuts are saved and listed without their own @, and one
-saved with it still works. `SiteSearch.swift` (`match`), `Keyword.swift`
+saved with it still works. "@yt " put in front of words already typed
+("cats", then ⌘← and "@yt ") sends them to that site too, as any site "@yt"
+alone offers does: Return searches it, the list leads with its search, the
+engine isn't asked, and Tab puts the site in a chip and keeps the words
+(`Browser.siteWords`). Not when the whole of it names a site ("@google maps"
+is Google Maps), and a site shortcut answers first. `SiteSearch.swift` (`match`), `Keyword.swift`
 (`word`, `matches`, `problem`), `Settings.swift`, `SettingsIndex.swift`,
 `Tests/SearchTests/SiteSearchTests.swift`, `Tests/SearchTests/EngineSuggestTests.swift`,
+`Browser.swift` (`siteWords`, `destination`, `placeOffers`,
+`engineQuestion`, `lockSiteOffer`), `Launcher.swift` (`lockSiteOffer`),
 `Tests/site_search.py`, `Tests/site_search_suggestions.py`
 
 **A site after an @ in the field from any app** (2026-11-24). "@red" then Tab

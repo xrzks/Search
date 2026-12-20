@@ -289,13 +289,21 @@ final class Launcher: NSObject, ObservableObject, NSWindowDelegate {
     }
 
     /// Tab with a site offered ("@yt", "@red"): the site goes into the field
-    /// as a chip, and what was typed to name it is let go. True when it did.
+    /// as a chip, and what was typed to name it is let go; with words after
+    /// it ("@yt cats", Browser.siteWords) the words stay. True when it did.
     /// The same list and the same chip as ⌘L's field (SiteSearch.swift).
     func lockSiteOffer() -> Bool {
-        guard Shared.prefs.searchesSites, siteChip == nil, let site = siteOffer else { return false }
-        siteOffer = nil
-        typed = ""
-        siteChip = site
+        guard Shared.prefs.searchesSites, siteChip == nil else { return false }
+        if let site = siteOffer {
+            siteOffer = nil
+            typed = ""
+            siteChip = site
+        } else if let (site, rest) = target?.siteWords(in: typed) {
+            typed = rest
+            siteChip = site
+        } else {
+            return false
+        }
         guess()
         return true
     }
