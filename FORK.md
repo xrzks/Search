@@ -309,7 +309,7 @@ Settings › About › Developer says none is. Upstream's `README.md` and
 `Tests/SearchTests/VaultAndUpdaterTests.swift`,
 `Tests/SearchTests/UpdateNoticeTests.swift`,
 `Tests/SearchTests/UpdaterPostQuantumTests.swift` (removed),
-`Tests/SearchTests/AgentCardTests.swift`, `Tests/bench_mcp.py`,
+`Tests/SearchTests/AgentCardTests.swift`, `Tests/SearchTests/SettingsIndexTests.swift`, `Tests/bench_mcp.py`,
 `Tests/settings_layout.py`
 
 **Non-interactive sign-in flows only where the extension has access**
