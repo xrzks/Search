@@ -64,7 +64,7 @@ its iPhone beta in Help › Search for iPhone…, under the About window's versi
 and on a blank tab for three days; one press sends the address to upstream's
 site, `searchbrowser.app`, from a build they didn't make. Switched
 off with upstream's own switch (`IPhoneAsk.on`) rather than removed, so merges
-stay simple; the Help menu is empty again. Settings › About's news and beta
+stay simple; the Help menu has only upstream's Search Website. Settings › About's news and beta
 field, which upstream had before, is left as it is. The unit tests skip while it
 is off; `iphone_ask.py` checks it is offered nowhere and that the Search menu has
 no Check for Updates…. `IPhoneAsk.swift` (`on`),
@@ -158,7 +158,7 @@ takes before it loads, was on `officecommun.com`; it is now
 host, where nothing is served. OpenRouter takes the address with each sign-in,
 not from a list kept with it, so nothing there had to change. Send Feedback
 drafted a mail to Office Commun about a build they didn't make; it is switched
-off rather than removed: gone from the Help menu, which is left empty, from
+off rather than removed: gone from the Help menu, which keeps upstream's Search Website, from
 Settings › About, whose group is now Notes, and from Settings' search.
 `Links.writeFeedback` is left in place, unused, so merges from upstream stay
 simple. `AISignIn.swift` (`callback`), `App.swift` (`QuitAndHelp`),
