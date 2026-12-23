@@ -53,7 +53,7 @@ def framed(again=False, **prefs):
 
 t = sv.T()
 try:
-    # Off by default since 29 Nov 2026: turned on (sites.keep false) here.
+    # On by default in the fork; set (sites.keep false) here all the same.
     got = framed(**{"sites.keep": False})
     t.ok("prevention on: the frame gets no cookie", got == "sent:none read:none", got)
     # sites.keep is the switch turned off (Prefs.keepsSignIns).

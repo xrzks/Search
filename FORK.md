@@ -21,6 +21,24 @@ to [Changes](#changes-from-upstream) with the files it touches once it lands.
 
 Newest first. Each entry: what changed, why, and the files it touches.
 
+**Tracking prevention on by default** (2026-12-23). Settings › Privacy ›
+Blocking › Stop trackers following you between sites, WebKit's tracking
+prevention, is on unless turned off; upstream has it off outside private tabs.
+A choice made before stands. The cost, and why upstream turned it off: YouTube
+may ask for consent again, and a site mostly reached from a tracker's link can
+lose its preferences or sign-in after a week without a click on it, one on the
+list of sites to keep included. `Prefs.swift` (`sites.keep`),
+`SettingsIndex.swift`, `Tests/cross_site_cookies.py` (comment)
+
+**No email fields** (2026-12-23). News by email and Search for iPhone beta in
+Settings › About, the block on the What's New card and the welcome's last page
+sent the address typed to upstream's site, `searchbrowser.app`. All are
+switched off with one switch (`OptIn.on`) rather than removed, so merges stay
+simple; Settings' search doesn't find them either. The unit tests that expect
+the field offered skip while it is off. `OptIn.swift` (`on`, `offered`),
+`SettingsIndex.swift` (`offered`), `IPhoneAsk.swift` (comment),
+`Tests/SearchTests/OptInTests.swift`
+
 **History forgotten at every launch** (2026-12-03). Sites you've left lose
 their cookies, but History still listed every page they had, for as long as
 it ranked among the 2,000 kept. Now, as with the sites, every launch starts
@@ -64,8 +82,8 @@ its iPhone beta in Help › Search for iPhone…, under the About window's versi
 and on a blank tab for three days; one press sends the address to upstream's
 site, `searchbrowser.app`, from a build they didn't make. Switched
 off with upstream's own switch (`IPhoneAsk.on`) rather than removed, so merges
-stay simple; the Help menu has only upstream's Search Website. Settings › About's news and beta
-field, which upstream had before, is left as it is. The unit tests skip while it
+stay simple; the Help menu has only upstream's Search Website. The other email
+fields went later, with a switch of their own (see No email fields). The unit tests skip while it
 is off; `iphone_ask.py` checks it is offered nowhere and that the Search menu has
 no Check for Updates…. `IPhoneAsk.swift` (`on`),
 `Tests/SearchTests/IPhoneAskTests.swift`, `Tests/iphone_ask.py`

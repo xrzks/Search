@@ -1167,7 +1167,7 @@ enum SettingsIndex {
               more: "Brought in when Search is built and never fetched by Search itself. Now and then it hides something a site needs: turn blocking off for that site in its card.",
               keys: ["shield.easylist"], words: ["easylist", "filter list", "ad list", "ublock", "ads"], parent: "shield"),
         .init(id: "sites.keep", group: "blocking", icon: "eye.slash",
-              title: "Stop trackers following you between sites", detail: "Off unless turned on, as in Chrome. Private tabs keep it on",
+              title: "Stop trackers following you between sites", detail: "On unless turned off, as in Safari. Private tabs always",
               more: "On, as in Safari, a site you mostly reach from a tracker's link (YouTube from Google, GitHub from a sign-in button) can lose its saved preferences, and in time its sign-in, after a week of browsing without a click or typing on it. Off, sites you rarely open keep their sign-ins, and trackers inside other sites can follow you across them again, as in Chrome.",
               keys: ["sites.keep"], words: ["itp", "cookies", "tracking", "cross-site", "intelligent tracking prevention"]),
         .init(id: "privacy.clickIDs", group: "blocking", icon: "scissors",
@@ -1429,6 +1429,7 @@ enum SettingsIndex {
         case "tabs.tidy": return TidyTitles.available
         case "shield.easyprivacy": return ShieldList.inBuild.contains(.easyprivacy)
         case "shield.easylist": return ShieldList.inBuild.contains(.easylist)
+        case "news.updates", "news.iphone": return OptIn.on
         default: return true
         }
     }
