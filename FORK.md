@@ -291,10 +291,12 @@ upstream has them. `AIEngine.swift`, `engine.sh` and `Engine/` (removed),
 `Bench.swift` and `bench` (the `ai engine` verb), `build.sh` (the appcast's
 engine), `Proxy.swift` (comment)
 
-**An install script** (2026-11-17, more on 2026-11-18). With the updater gone,
+**An install script** (2026-11-17, more on 2026-11-18 and 2026-12-23). With the updater gone,
 `./install.sh` is how the fork is updated: it builds a release and puts it in
 `/Applications` (or the folder given) in place of the copy there, quitting that
-copy first and opening it again after. It installs a commit: with changes in the
+copy first and opening it again after. Search cancels the first quit while it
+saves session cookies and then quits by itself, so only a Search still running
+after ten seconds stops the install. It installs a commit: with changes in the
 working tree other than Markdown, untracked files included, it stops unless
 given `--dirty`. `--test` runs `swift test` first and installs nothing if it
 fails. At the end it says the commit installed and how `build.sh` signed it (a

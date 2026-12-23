@@ -56,13 +56,17 @@ fi
 WAS_RUNNING=""
 if pgrep -qf "^$BINARY" ; then
   WAS_RUNNING=1
-  osascript -e "tell application \"$TARGET\" to quit" >/dev/null
+  # Search answers the first quit with a cancel while it saves session
+  # cookies, then quits by itself: osascript's error is no failure, only
+  # Search still running after the wait is.
+  SAID="$(osascript -e "tell application \"$TARGET\" to quit" 2>&1 >/dev/null)" || true
   for _ in $(seq 1 100); do
     pgrep -qf "^$BINARY" || break
     sleep 0.1
   done
   if pgrep -qf "^$BINARY"; then
     echo "Search in $DIR didn't quit — quit it and run this again" >&2
+    [ -n "$SAID" ] && echo "$SAID" >&2
     exit 1
   fi
 fi
