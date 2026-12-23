@@ -26,13 +26,15 @@ final class OptInTests: XCTestCase {
 
     // MARK: - flags
 
-    func testOfferedUntilAnEmailIsGiven() {
+    func testOfferedUntilAnEmailIsGiven() throws {
+        try XCTSkipUnless(OptIn.on, "the fork switches the email fields off")
         XCTAssertTrue(OptIn.offered(store), "nothing given: offered")
         XCTAssertFalse(OptIn.joined(store))
         XCTAssertFalse(OptIn.askedBeta(store))
     }
 
-    func testCardOffersTheIPhoneBlockOncePerPersonNotPerVersion() {
+    func testCardOffersTheIPhoneBlockOncePerPersonNotPerVersion() throws {
+        try XCTSkipUnless(OptIn.on, "the fork switches the email fields off")
         // Nothing stored: the first card offers it.
         XCTAssertTrue(OptIn.cardOffers(store))
         // Shown on that card and closed without an email: the next
@@ -56,6 +58,7 @@ final class OptInTests: XCTestCase {
     }
 
     func testCardSeenBeforeTheFixCountsAsShown() throws {
+        try XCTSkipUnless(OptIn.on, "the fork switches the email fields off")
         // Someone who saw a card with the block (1.0.18 or later) and
         // closed it, before the shown key existed: the next update's card
         // leaves it out.
@@ -94,7 +97,8 @@ final class OptInTests: XCTestCase {
         XCTAssertTrue(OptIn.askedBeta(store))
     }
 
-    func testBetaAloneLeavesTheCardOffering() {
+    func testBetaAloneLeavesTheCardOffering() throws {
+        try XCTSkipUnless(OptIn.on, "the fork switches the email fields off")
         OptIn.remember(.iPhoneBeta, in: store)
         XCTAssertTrue(OptIn.askedBeta(store))
         XCTAssertFalse(OptIn.joined(store))
@@ -205,7 +209,8 @@ final class OptInTests: XCTestCase {
         XCTAssertTrue(Site.seen.isEmpty)
     }
 
-    func testFailureLeavesNothingRemembered() {
+    func testFailureLeavesNothingRemembered() throws {
+        try XCTSkipUnless(OptIn.on, "the fork switches the email fields off")
         _ = send("test+h@example.com", .news(iPhoneBeta: true), status: 503)
         XCTAssertTrue(OptIn.offered(store))
     }

@@ -22,6 +22,11 @@ import SwiftUI
 // disk; it lives in the field while the view does.
 
 enum OptIn {
+    /// The one switch for every place that asks for an email. Off in the
+    /// fork: an address typed here would go to upstream's list from a build
+    /// they didn't make.
+    static let on = false
+
     /// Where the sign-up was pressed: the site keeps this word with the row.
     enum Source: String, CaseIterable {
         case whatsNew = "app-whats-new"
@@ -74,7 +79,7 @@ enum OptIn {
 
     /// Whether the card and the welcome offer the field: until an email has
     /// been given once.
-    static func offered(_ store: UserDefaults = Store.settings) -> Bool { !joined(store) }
+    static func offered(_ store: UserDefaults = Store.settings) -> Bool { on && !joined(store) }
 
     /// The What's New card's "Get Search for iPhone early" block, or the
     /// welcome's page with it, was put in front of this person once.
