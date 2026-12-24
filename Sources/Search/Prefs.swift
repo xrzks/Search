@@ -436,7 +436,7 @@ final class Preferences: ObservableObject {
             scriptsSetAddress ? Preferences.scriptsSetAddressMark.grant() : Preferences.scriptsSetAddressMark.revoke()
         }
     }
-    static let scriptsSetAddressMark = SwitchMark(service: "com.officecommun.search.scripting.setURL")
+    static let scriptsSetAddressMark = SwitchMark(service: Identity.bundle + ".scripting.setURL")
     /// Light, dark, or the Mac's own.
     @Published var look: Look {
         didSet {

@@ -265,15 +265,15 @@ goes to the Bin first. Once only, marked by `identity.carried`. Caches stay
 behind. macOS's own choices are per identifier and don't follow: Search has to
 be chosen as the default browser again, and camera, microphone, location and
 Contacts are asked about again. Keychain services are named after the new
-identifier (AI keys, the proxy password, the bench's and the agents' marks, the
-agents trusted with Always allow, the Apple Passwords pairing, saved cards and
+identifier (AI keys, the proxy password, the marks of the bench, the agents and
+scripts setting a tab's address, the agents trusted with Always allow, the Apple Passwords pairing, saved cards and
 addresses); none of these could be kept by an ad-hoc
 build before either. Test worlds keep their `com.officecommun.search.test.*`
 suites. `Search.passkeys.entitlements` still names upstream's team and
 identifier; it is only used with upstream's provisioning profile, which the fork
 doesn't have. `Identity.swift` (new), `App.swift`, `Store.swift` (`folder`,
 `ownContainer`), `AI.swift`, `Proxy.swift`, `Bench.swift`, `Prefs.swift`
-(`agentsMark`), `AgentTrust.swift` (`agents`), `AppleKeeper.swift`
+(`agentsMark`, `scriptsSetAddressMark`), `AgentTrust.swift` (`agents`), `AppleKeeper.swift`
 (`KeychainPairings`), `Cards.swift` (`KeychainShelf`), `build.sh` (`BUNDLE_ID`),
 `fresh.sh`, `bench-mcp`, `Tests/bench_mcp.py`, `Tests/split_view.py`
 
@@ -358,6 +358,6 @@ Store's among them, keep no cookies or cache on disk. `Proxy.swift`
 
 **Switches fail closed** (2026-11-17). `SwitchMark.given` counts only a
 keychain mark as consent, not `errSecMissingEntitlement`. A build without
-Search's provisioning profile can't leave the mark, so the bench, and Let
-coding agents use Search, are off at every launch outside test runs, which
+Search's provisioning profile can't leave the mark, so the bench, Let
+coding agents use Search, and letting scripts set a tab's address are off at every launch outside test runs, which
 don't read it. `PageHands.swift` (`SwitchMark`)
